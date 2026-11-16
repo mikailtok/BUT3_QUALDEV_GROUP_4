@@ -1,8 +1,8 @@
 package start;
 
-import java.io.FileNotFoundException;
-
 import dao.FileReader;
+
+import java.io.FileNotFoundException;
 
 public class ReadFile {
 

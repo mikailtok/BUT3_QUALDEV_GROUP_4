@@ -17,7 +17,12 @@ public class Grille {
 	 * @return : La case de coordonnées x et y.
 	 */
 	public Case getCase(int x, int y) {
-		return this.cases.get((x * cases.get(cases.size() - 1).y()) + x + y);
+		int maxX = cases.get(cases.size() - 1).getX();
+        int maxY = cases.get(cases.size() - 1).getY();
+        if (x < 0 || y < 0 || x > maxX || y > maxY) {
+            throw new IndexOutOfBoundsException("Case hors de la grille : (" + x + ", " + y + ")");
+        }
+        return this.cases.get(x * (maxY + 1) + y);
 	}
 
 	public Grille(int lignes, int colonnes) {
