@@ -2,7 +2,7 @@ package enumerations;
 
 public enum EDeplacementAerien {
 
-	A(1), G(0), D(0);
+	A(1), G(0), D(0), H(1), B(-1);
 
 	private int nombreCases;
 

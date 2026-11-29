@@ -1,6 +1,7 @@
 package service;
 
 import enumerations.EDeplacementAerien;
+import enumerations.EModeDrone;
 import exceptions.DeplacementException;
 import interfaces.IRobotVolant;
 
@@ -19,4 +20,15 @@ public class RobotVolantManager {
         robotVolant.getStrategieDeplacementAerien().deplacer(robotVolant, commande);
     }
 
+    public void decollage(){
+        if (robotVolant.getMode() == EModeDrone.GROUND){
+            robotVolant.setEtat(EModeDrone.AIR);
+        }
+    }
+
+    public void atterrir(){
+        if (robotVolant.getMode() == EModeDrone.AIR && robotVolant.getCaseFinale().getZ() == 0){
+            robotVolant.setEtat(EModeDrone.GROUND);
+        }
+    }
 }
