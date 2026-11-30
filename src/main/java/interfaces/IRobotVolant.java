@@ -12,6 +12,7 @@ public interface IRobotVolant {
     void setSens(EDirectionAerien sens);
     EModeDrone getMode();
     void setEtat(EModeDrone etat);
+    Case3D getCaseDepart();
     Case3D getCaseFinale();
     void setCaseFinale(Case3D caseFinale);
     EspaceVol getEspaceVol();

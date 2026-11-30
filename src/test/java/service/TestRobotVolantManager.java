@@ -105,6 +105,20 @@ public class TestRobotVolantManager {
     }
 
     @Test
+    public void testRetourDepart() throws DeplacementException {
+        manager.decollage();
+        manager.allerA(5, 4, 3);
+        manager.retourDepart();
+        assertPosition(2, 2, 0);
+        assertEquals(EModeDrone.GROUND, drone.getMode());
+    }
+
+    @Test
+    public void testRetourDepartAuSolInterdit() {
+        assertThrows(DeplacementException.class, manager::retourDepart);
+    }
+
+    @Test
     public void testRobotObligatoire() {
         assertThrows(IllegalArgumentException.class, () -> new RobotVolantManager(null));
     }

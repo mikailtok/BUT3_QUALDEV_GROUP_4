@@ -37,7 +37,7 @@ public class Drone implements IRobotVolant {
     @Override public void setCaseFinale(Case3D caseFinale) { this.caseFinale = caseFinale; }
     @Override public EspaceVol getEspaceVol() { return air; }
     public void setAir(EspaceVol air) { this.air = air; }
-    public Case3D getCaseDepart() { return caseDepart; }
+    @Override public Case3D getCaseDepart() { return caseDepart; }
 
     @Override
     public String toString() {
