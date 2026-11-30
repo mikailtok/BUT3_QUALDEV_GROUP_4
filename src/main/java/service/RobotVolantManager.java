@@ -4,6 +4,7 @@ import enumerations.EDeplacementAerien;
 import enumerations.EModeDrone;
 import exceptions.DeplacementException;
 import interfaces.IRobotVolant;
+import modele.Case3D;
 
 /** Contexte du pattern Strategy : délègue le déplacement au robot. */
 public class RobotVolantManager {
@@ -20,15 +21,27 @@ public class RobotVolantManager {
         robotVolant.getStrategieDeplacementAerien().deplacer(robotVolant, commande);
     }
 
-    public void decollage(){
-        if (robotVolant.getMode() == EModeDrone.GROUND){
-            robotVolant.setEtat(EModeDrone.AIR);
+    /** Le drone passe en vol et monte d'une case pour quitter le sol. */
+    public void decollage() throws DeplacementException {
+        if (robotVolant.getMode() == EModeDrone.AIR) {
+            throw new DeplacementException("Le drone est déjà en vol");
+        }
+        robotVolant.setEtat(EModeDrone.AIR);
+        try {
+            deplacement(EDeplacementAerien.H);
+        } catch (DeplacementException e) {
+            robotVolant.setEtat(EModeDrone.GROUND);
+            throw e;
         }
     }
 
-    public void atterrir(){
-        if (robotVolant.getMode() == EModeDrone.AIR && robotVolant.getCaseFinale().getZ() == 0){
-            robotVolant.setEtat(EModeDrone.GROUND);
+    /** Descente verticale jusqu'au sol (z = 0). */
+    public void atterrir() throws DeplacementException {
+        if (robotVolant.getMode() == EModeDrone.GROUND) {
+            throw new DeplacementException("Le drone est déjà au sol");
         }
+        Case3D position = robotVolant.getCaseFinale();
+        robotVolant.setCaseFinale(robotVolant.getEspaceVol().getCase(position.getX(), position.getY(), 0));
+        robotVolant.setEtat(EModeDrone.GROUND);
     }
 }

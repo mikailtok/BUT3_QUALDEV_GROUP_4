@@ -14,26 +14,27 @@ public class DeplacementAerien implements StrategieDeplacementAerien {
         if (robotVolant == null || commande == null) {
             throw new IllegalArgumentException("Le robot et la commande sont obligatoires");
         }
-        if (robotVolant.getMode() == EModeDrone.AIR) {
-            switch (commande) {
-                case A:
-                    avancer(robotVolant, nombreCasesParAvance());
-                    break;
-                case D:
-                    tourner(robotVolant, 1);
-                    break;
-                case G:
-                    tourner(robotVolant, -1);
-                    break;
-                case H:
-                    gererHauteur(robotVolant, nombreCasesParAvance());
-                    break;
-                case B:
-                    gererHauteur(robotVolant, -nombreCasesParAvance());
-                    break;
-                default:
-                    throw new IllegalArgumentException("Commande inconnue : " + commande);
-            }
+        if (robotVolant.getMode() != EModeDrone.AIR) {
+            throw new DeplacementException("Le drone doit être en vol");
+        }
+        switch (commande) {
+            case A:
+                avancer(robotVolant, nombreCasesParAvance());
+                break;
+            case D:
+                tourner(robotVolant, 1);
+                break;
+            case G:
+                tourner(robotVolant, -1);
+                break;
+            case H:
+                gererHauteur(robotVolant, nombreCasesParAvance());
+                break;
+            case B:
+                gererHauteur(robotVolant, -nombreCasesParAvance());
+                break;
+            default:
+                throw new IllegalArgumentException("Commande inconnue : " + commande);
         }
     }
 

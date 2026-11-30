@@ -20,9 +20,6 @@ public class DemarreDrone {
         managerVolant.deplacement(B);
         managerVolant.deplacement(B);
         managerVolant.atterrir();
-        managerVolant.deplacement(A);
-        managerVolant.deplacement(H);
-        managerVolant.deplacement(D);
         System.out.println("drone : " + drone);
     }
 }
