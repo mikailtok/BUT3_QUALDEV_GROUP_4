@@ -22,7 +22,7 @@ import java.util.List;
  */
 public class LecteurPlanDeVol {
 
-    private record Ligne(int numero, String[] mots) {
+    private record Ligne(int numero, List<String> mots) {
     }
 
     public PlanDeVol lire(Path fichier) throws IOException {
@@ -34,7 +34,7 @@ public class LecteurPlanDeVol {
         for (int i = 0; i < contenu.size(); i++) {
             String texte = contenu.get(i).strip();
             if (!texte.isEmpty() && !texte.startsWith("#")) {
-                lignes.add(new Ligne(i + 1, texte.split("\\s+")));
+                lignes.add(new Ligne(i + 1, List.of(texte.split("\\s+"))));
             }
         }
         if (lignes.size() < 2) {
@@ -59,7 +59,7 @@ public class LecteurPlanDeVol {
         }
         EDirectionAerien sens;
         try {
-            sens = EDirectionAerien.fromCode(depart.mots()[3].toUpperCase());
+            sens = EDirectionAerien.fromCode(depart.mots().get(3).toUpperCase());
         } catch (IllegalArgumentException e) {
             throw erreur(depart, e.getMessage());
         }
@@ -71,7 +71,7 @@ public class LecteurPlanDeVol {
     }
 
     private IInstructionVol instruction(Ligne ligne) {
-        switch (ligne.mots()[0].toUpperCase()) {
+        switch (ligne.mots().get(0).toUpperCase()) {
             case "DECOLLER":
                 verifierNombreDeMots(ligne, 1);
                 return RobotVolantManager::decollage;
@@ -110,16 +110,16 @@ public class LecteurPlanDeVol {
     }
 
     private static void verifierNombreDeMots(Ligne ligne, int attendu) {
-        if (ligne.mots().length != attendu) {
-            throw erreur(ligne, attendu + " élément(s) attendu(s), " + ligne.mots().length + " trouvé(s)");
+        if (ligne.mots().size() != attendu) {
+            throw erreur(ligne, attendu + " élément(s) attendu(s), " + ligne.mots().size() + " trouvé(s)");
         }
     }
 
     private static int entier(Ligne ligne, int index) {
         try {
-            return Integer.parseInt(ligne.mots()[index]);
+            return Integer.parseInt(ligne.mots().get(index));
         } catch (NumberFormatException e) {
-            throw erreur(ligne, "nombre attendu au lieu de « " + ligne.mots()[index] + " »");
+            throw erreur(ligne, "nombre attendu au lieu de « " + ligne.mots().get(index) + " »");
         }
     }
 
