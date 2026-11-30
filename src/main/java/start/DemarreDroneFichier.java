@@ -15,7 +15,13 @@ public class DemarreDroneFichier {
 
     public static void main(String[] args) throws IOException {
         Path fichier = Path.of(args.length > 0 ? args[0] : FICHIER_PAR_DEFAUT);
-        PlanDeVol plan = new LecteurPlanDeVol().lire(fichier);
+        PlanDeVol plan;
+        try {
+            plan = new LecteurPlanDeVol().lire(fichier);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fichier invalide : " + e.getMessage());
+            return;
+        }
         try {
             new RobotVolantManager(plan.drone()).executer(plan.instructions());
             System.out.println("Plan de vol terminé : " + plan.drone());

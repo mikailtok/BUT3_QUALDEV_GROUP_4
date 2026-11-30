@@ -53,6 +53,14 @@ public class TestDemarreDroneFichier {
         assertTrue(texte, texte.contains("X = 0, Y = 0, Z = 1"));
     }
 
+    @Test
+    public void testFichierInvalideIndiqueLaLigne() throws Exception {
+        File fichier = dossier.newFile("invalide.txt");
+        Files.write(fichier.toPath(), List.of("5 5 3", "2 2 0 N", "DECOLLER", "VOLER"));
+        DemarreDroneFichier.main(new String[]{fichier.getPath()});
+        assertTrue(texte(), texte().startsWith("Fichier invalide : Ligne 4"));
+    }
+
     private String texte() {
         return sortie.toString(StandardCharsets.UTF_8);
     }
