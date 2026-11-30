@@ -33,6 +33,9 @@ public class DeplacementAerien implements StrategieDeplacementAerien {
             case B:
                 gererHauteur(robotVolant, -nombreCasesParAvance());
                 break;
+            case S:
+                // Vol stationnaire : le drone garde sa position.
+                break;
             default:
                 throw new IllegalArgumentException("Commande inconnue : " + commande);
         }

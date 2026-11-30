@@ -94,6 +94,19 @@ public class TestDeplacementAerien {
     }
 
     @Test
+    public void testVolStationnaire() throws DeplacementException {
+        manager.deplacement(S);
+        assertPosition(2, 2, 1);
+        assertEquals(NORTH, drone.getSens());
+    }
+
+    @Test
+    public void testVolStationnaireAuSolInterdit() throws DeplacementException {
+        manager.atterrir();
+        assertThrows(DeplacementException.class, () -> manager.deplacement(S));
+    }
+
+    @Test
     public void testCommandeObligatoire() {
         assertThrows(IllegalArgumentException.class, () -> manager.deplacement(null));
     }
