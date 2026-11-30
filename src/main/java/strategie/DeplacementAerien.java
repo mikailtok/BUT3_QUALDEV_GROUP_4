@@ -79,17 +79,8 @@ public class DeplacementAerien implements StrategieDeplacementAerien {
         if (robotVolant.getSens() == null) {
             throw new IllegalArgumentException("Orientation du robot absente");
         }
-        switch (robotVolant.getSens()) {
-            case NORTH: y -= distance; break;
-            case NORTHEAST: y -= distance; x += distance; break;
-            case NORTHWEST: y -= distance; x -= distance; break;
-            case EAST:  x += distance; break;
-            case WEST:  x -= distance; break;
-            case SOUTH: y += distance; break;
-            case SOUTHEAST: y += distance; x += distance; break;
-            case SOUTHWEST: y += distance; x -= distance; break;
-            default: throw new IllegalArgumentException("Orientation inconnue");
-        }
+        x += robotVolant.getSens().getDx() * distance;
+        y += robotVolant.getSens().getDy() * distance;
         try {
             // Si la destination est hors grille, la position reste inchangée.
             robotVolant.setCaseFinale(robotVolant.getEspaceVol().getCase(x, y, z));
