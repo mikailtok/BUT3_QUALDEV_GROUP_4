@@ -3,8 +3,11 @@ package service;
 import enumerations.EDeplacementAerien;
 import enumerations.EModeDrone;
 import exceptions.DeplacementException;
+import interfaces.IInstructionVol;
 import interfaces.IRobotVolant;
 import modele.Case3D;
+
+import java.util.List;
 
 /** Contexte du pattern Strategy : délègue le déplacement au robot. */
 public class RobotVolantManager {
@@ -19,6 +22,13 @@ public class RobotVolantManager {
 
     public void deplacement(EDeplacementAerien commande) throws DeplacementException {
         robotVolant.getStrategieDeplacementAerien().deplacer(robotVolant, commande);
+    }
+
+    /** Exécute les instructions dans l'ordre ; s'arrête à la première impossible. */
+    public void executer(List<IInstructionVol> instructions) throws DeplacementException {
+        for (IInstructionVol instruction : instructions) {
+            instruction.executer(this);
+        }
     }
 
     public void allerA(int x, int y, int z) throws DeplacementException {

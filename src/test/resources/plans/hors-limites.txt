@@ -1,0 +1,7 @@
+# Sortie de l'espace de vol : le plafond est à z = 2
+3 3 2
+1 1 0 N
+DECOLLER
+# z = 2 puis z = 3 : refusé, le drone reste en (1, 1, 2)
+HH
+ATTERRIR

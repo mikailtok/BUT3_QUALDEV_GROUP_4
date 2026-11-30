@@ -14,4 +14,14 @@ public enum EDeplacementAerien {
 	EDeplacementAerien(int nombreCases) {
 		this.nombreCases = nombreCases;
 	}
+
+	/** @return la commande correspondant à une lettre (A, G, D, H, B, S). */
+	public static EDeplacementAerien fromCode(char code) {
+		for (EDeplacementAerien commande : values()) {
+			if (commande.name().charAt(0) == code) {
+				return commande;
+			}
+		}
+		throw new IllegalArgumentException("Commande inconnue : " + code);
+	}
 }

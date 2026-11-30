@@ -28,6 +28,16 @@ public enum EDirectionAerien {
 		return dy;
 	}
 
+	/** @return l'orientation correspondant à un code (N, NE, E, SE, S, SW, W, NW). */
+	public static EDirectionAerien fromCode(String code) {
+		for (EDirectionAerien direction : values()) {
+			if (direction.code.equals(code)) {
+				return direction;
+			}
+		}
+		throw new IllegalArgumentException("Orientation inconnue : " + code);
+	}
+
 	/** @return l'orientation correspondant à un pas (dx, dy), chaque composante valant -1, 0 ou 1. */
 	public static EDirectionAerien depuis(int dx, int dy) {
 		for (EDirectionAerien direction : values()) {
