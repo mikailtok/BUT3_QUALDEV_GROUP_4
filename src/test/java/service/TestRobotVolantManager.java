@@ -65,6 +65,46 @@ public class TestRobotVolantManager {
     }
 
     @Test
+    public void testAllerAAvecDiagonales() throws DeplacementException {
+        manager.decollage();
+        manager.allerA(4, 0, 3);          // deux pas en diagonale nord-est
+        assertPosition(4, 0, 3);
+        assertEquals(NORTHEAST, drone.getSens());
+        manager.allerA(5, 0, 3);          // puis un pas vers l'est
+        assertEquals(EAST, drone.getSens());
+    }
+
+    @Test
+    public void testAllerALigneDroite() throws DeplacementException {
+        manager.decollage();
+        manager.allerA(0, 2, 1);
+        assertPosition(0, 2, 1);
+        assertEquals(WEST, drone.getSens());
+    }
+
+    @Test
+    public void testAllerASurPlace() throws DeplacementException {
+        manager.decollage();
+        manager.allerA(2, 2, 1);
+        assertPosition(2, 2, 1);
+    }
+
+    @Test
+    public void testCibleHorsLimitesNeDeplacePas() throws DeplacementException {
+        manager.decollage();
+        assertThrows(DeplacementException.class, () -> manager.allerA(6, 2, 1));
+        assertThrows(DeplacementException.class, () -> manager.allerA(2, -1, 1));
+        assertThrows(DeplacementException.class, () -> manager.allerA(2, 2, 4));
+        assertPosition(2, 2, 1);
+    }
+
+    @Test
+    public void testAllerAAuSolInterdit() {
+        assertThrows(DeplacementException.class, () -> manager.allerA(3, 3, 1));
+        assertPosition(2, 2, 0);
+    }
+
+    @Test
     public void testRobotObligatoire() {
         assertThrows(IllegalArgumentException.class, () -> new RobotVolantManager(null));
     }

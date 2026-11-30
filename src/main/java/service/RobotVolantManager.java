@@ -21,6 +21,10 @@ public class RobotVolantManager {
         robotVolant.getStrategieDeplacementAerien().deplacer(robotVolant, commande);
     }
 
+    public void allerA(int x, int y, int z) throws DeplacementException {
+        robotVolant.getStrategieDeplacementAerien().allerA(robotVolant, new Case3D(x, y, z));
+    }
+
     /** Le drone passe en vol et monte d'une case pour quitter le sol. */
     public void decollage() throws DeplacementException {
         if (robotVolant.getMode() == EModeDrone.AIR) {
