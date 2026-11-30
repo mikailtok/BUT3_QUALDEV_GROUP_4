@@ -25,8 +25,7 @@ jobs:
       - name: Build, test, coverage and SonarQube analysis
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.organization=mikailtok -Dsonar.projectKey=mikailtok_BUT3_QUALDEV_GROUP_4 -Dsonar.host.url=https://sonarcloud.io
 
       - name: Coverage summary
         if: always()
