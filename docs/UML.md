@@ -1,6 +1,7 @@
 # Diagramme de classes
 
-En vert : classes ajoutées au sprint 1 pour le drone. Le reste est le code de la tondeuse, inchangé.
+En vert : classes ajoutées au sprint 1 pour le drone. En bleu : pilotage du drone par fichier.
+Le reste est le code de la tondeuse, inchangé.
 Version image : [uml.png](uml.png).
 
 ```mermaid
@@ -92,6 +93,20 @@ classDiagram
         +atterrir()
         +allerA(int, int, int)
         +retourDepart()
+        +executer(List~IInstructionVol~)
+    }
+    class IInstructionVol {
+        <<interface>>
+        +executer(RobotVolantManager)
+    }
+    class PlanDeVol {
+        <<record>>
+        +Drone drone
+        +List~IInstructionVol~ instructions
+    }
+    class LecteurPlanDeVol {
+        +lire(Path) PlanDeVol
+        +parser(List~String~) PlanDeVol
     }
     class StrategieDeplacementAerien {
         <<interface>>
@@ -125,6 +140,7 @@ classDiagram
         +getDx() int
         +getDy() int
         +depuis(int, int) EDirectionAerien
+        +fromCode(String) EDirectionAerien
     }
     class EDeplacementAerien {
         <<enum>>
@@ -134,6 +150,7 @@ classDiagram
         H monter
         B descendre
         S stationnaire
+        +fromCode(char) EDeplacementAerien
     }
     class EModeDrone {
         <<enum>>
@@ -164,6 +181,10 @@ classDiagram
     Drone --> StrategieDeplacementAerien
     EspaceVol *-- Case3D
     StrategieDeplacementAerien <|.. DeplacementAerien
+    LecteurPlanDeVol ..> PlanDeVol : crée
+    PlanDeVol --> Drone
+    PlanDeVol --> IInstructionVol
+    RobotVolantManager ..> IInstructionVol
 
     style IRobotVolant fill:#d4edda,stroke:#2e7d32,stroke-width:2px
     style Drone fill:#d4edda,stroke:#2e7d32,stroke-width:2px
@@ -175,6 +196,9 @@ classDiagram
     style EDirectionAerien fill:#d4edda,stroke:#2e7d32,stroke-width:2px
     style EDeplacementAerien fill:#d4edda,stroke:#2e7d32,stroke-width:2px
     style EModeDrone fill:#d4edda,stroke:#2e7d32,stroke-width:2px
+    style IInstructionVol fill:#cfe2ff,stroke:#1d4ed8,stroke-width:2px
+    style PlanDeVol fill:#cfe2ff,stroke:#1d4ed8,stroke-width:2px
+    style LecteurPlanDeVol fill:#cfe2ff,stroke:#1d4ed8,stroke-width:2px
 ```
 
 ## Lecture des flèches
