@@ -2,7 +2,6 @@ package dao;
 
 import enumerations.EModeDrone;
 import exceptions.DeplacementException;
-import interfaces.IInstructionVol;
 import modele.Drone;
 import modele.PlanDeVol;
 import org.junit.Test;
@@ -32,22 +31,32 @@ public class TestLecteurPlanDeVol {
     @Test
     public void testInstructionsPilotentLeDrone() throws DeplacementException {
         PlanDeVol plan = lecteur.parser(List.of("5 5 3", "2 2 0 N", "DECOLLER", "DAH s", "ALLER 4 4 3"));
-        RobotVolantManager manager = new RobotVolantManager(plan.drone());
-        for (IInstructionVol instruction : plan.instructions()) {
-            instruction.executer(manager);
-        }
+        new RobotVolantManager(plan.drone()).executer(plan.instructions());
         assertPosition(plan.drone(), 4, 4, 3);
     }
 
     @Test
     public void testAtterrissageEtRetour() throws DeplacementException {
         PlanDeVol plan = lecteur.parser(List.of("5 5 3", "1 1 0 E", "decoller", "ALLER 3 3 2", "RETOUR"));
-        RobotVolantManager manager = new RobotVolantManager(plan.drone());
-        for (IInstructionVol instruction : plan.instructions()) {
-            instruction.executer(manager);
-        }
+        new RobotVolantManager(plan.drone()).executer(plan.instructions());
         assertPosition(plan.drone(), 1, 1, 0);
         assertEquals(EModeDrone.GROUND, plan.drone().getMode());
+    }
+
+    @Test
+    public void testExecutionArreteeAuPremierDeplacementImpossible() {
+        PlanDeVol plan = lecteur.parser(List.of("5 5 3", "2 1 0 N", "DECOLLER", "A", "A", "H"));
+        RobotVolantManager manager = new RobotVolantManager(plan.drone());
+        assertThrows(DeplacementException.class, () -> manager.executer(plan.instructions()));
+        assertPosition(plan.drone(), 2, 0, 1);
+    }
+
+    @Test
+    public void testInstructionAuSolRefusee() {
+        PlanDeVol plan = lecteur.parser(List.of("5 5 3", "2 2 0 N", "A"));
+        RobotVolantManager manager = new RobotVolantManager(plan.drone());
+        assertThrows(DeplacementException.class, () -> manager.executer(plan.instructions()));
+        assertPosition(plan.drone(), 2, 2, 0);
     }
 
     @Test
