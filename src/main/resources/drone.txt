@@ -1,0 +1,13 @@
+# Plan de vol du drone
+# Espace de vol : xMax yMax zMax
+5 5 5
+# Départ au sol : x y z orientation (N, NE, E, SE, S, SW, W, NW)
+2 2 0 N
+# Instructions, une par ligne :
+#   DECOLLER, ATTERRIR, RETOUR, ALLER x y z
+#   ou des commandes : A avancer, G/D pivoter de 45°, H/B monter/descendre, S stationnaire
+DECOLLER
+DAHH
+S
+ALLER 5 5 4
+RETOUR
