@@ -1,0 +1,5 @@
+# Fichier mal écrit : ALLER attend trois coordonnées (ligne 5)
+5 5 5
+2 2 0 N
+DECOLLER
+ALLER 1 2

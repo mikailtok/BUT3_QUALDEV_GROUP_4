@@ -1,0 +1,11 @@
+# Vol avec diagonales : le drone finit au sol en (3, 3, 0)
+6 6 3
+0 0 0 N
+DECOLLER
+# N -> NE -> E -> SE
+DDD
+# trois cases vers le sud-est : (3, 3, 1)
+AAA
+H
+S
+ATTERRIR

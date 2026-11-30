@@ -26,6 +26,20 @@ Autre instruction : `ATTERRIR`. Majuscules et minuscules sont acceptées.
 - Déplacement impossible (hors de l'espace de vol, ou drone au sol) : le plan s'arrête et le drone
   garde sa dernière position valide.
 
+## Fichiers d'exemple
+
+Dans `src/test/resources/plans`, vérifiés par `TestPlansExemples` :
+
+| Fichier | Résultat attendu |
+|---|---|
+| `diagonales.txt` | vol en diagonale puis atterrissage en (3, 3, 0) |
+| `hors-limites.txt` | plan interrompu au plafond, drone en (1, 1, 2) |
+| `invalide.txt` | `Fichier invalide : Ligne 5 : 4 élément(s) attendu(s), 3 trouvé(s)` |
+
+```bash
+java -cp target/classes start.DemarreDroneFichier src/test/resources/plans/diagonales.txt
+```
+
 ## Conception
 
 `LecteurPlanDeVol` transforme chaque ligne en `IInstructionVol` (pattern Commande), puis
